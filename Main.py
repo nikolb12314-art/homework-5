@@ -14,11 +14,14 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from AboutWindow import AboutWindow
+
 
 class HeatTransfer(QWidget):
     def __init__(self):
         super().__init__()
         self.setWindowTitle("Heat Transfer")
+        self.about_window = AboutWindow()
         self.setupUI()
 
     def setupUI(self):
@@ -157,6 +160,7 @@ class HeatTransfer(QWidget):
         start_button.setCheckable(True)
         graphs_button = QPushButton("Graphs")
         about_button = QPushButton("About")
+        about_button.clicked.connect(self.about_window.show)
 
         buttons_panel = QWidget()
         buttons_panel.setFixedWidth(100)
