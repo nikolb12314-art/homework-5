@@ -8,6 +8,7 @@ from PySide6.QtWidgets import (
     QGridLayout,
     QHBoxLayout,
     QLabel,
+    QPushButton,
     QSlider,
     QVBoxLayout,
     QWidget,
@@ -152,11 +153,31 @@ class HeatTransfer(QWidget):
         )
         conductivity_layout.addWidget(conductivity)
 
+        start_button = QPushButton("Start")
+        start_button.setCheckable(True)
+        graphs_button = QPushButton("Graphs")
+        about_button = QPushButton("About")
+
+        buttons_panel = QWidget()
+        buttons_panel.setFixedWidth(100)
+        buttons_layout = QVBoxLayout(buttons_panel)
+        buttons_layout.setContentsMargins(0, 0, 0, 0)
+        buttons_layout.setSpacing(8)
+        for button in (start_button, graphs_button, about_button):
+            button.setFixedSize(100, 32)
+            buttons_layout.addWidget(button)
+
         layout.addLayout(conductivity_layout, 0, 1)
         layout.addWidget(left_side, 1, 0)
         layout.addWidget(connector, 1, 1, alignment=Qt.AlignmentFlag.AlignCenter)
         layout.addWidget(right_side, 1, 2)
         layout.addWidget(left_fields, 2, 0)
+        layout.addWidget(
+            buttons_panel,
+            2,
+            1,
+            alignment=Qt.AlignmentFlag.AlignTop | Qt.AlignmentFlag.AlignHCenter,
+        )
         layout.addWidget(right_fields, 2, 2)
 
 
